@@ -20,11 +20,11 @@
 
 ### 1、注册并登录
 
-[<img src="./images/logo_onwhite.svg" alt="alt text" title="vultr" style="zoom: 50%;" />](https://www.vultr.com/?ref=7370522)
+[<img src="./images/logo_onwhite.svg" alt="Vultr logo" title="Vultr" style="zoom: 50%;" />](https://www.vultr.com/?ref=7370522)
 
 Vultr推荐链接：https://www.vultr.com/?ref=7370522
 
-这里我比较推荐Vultr，为什么呢？因为他有日本服务器，延迟低，掉包也低； 注册登录后先充值5美金，用paypal绑定国内银行卡可以最低充值5美金，当然也有支付宝，支付宝要最低10美金。
+这里我比较推荐Vultr，为什么呢？因为他节点选择多，延迟低，掉包也低，而且支持按小时计费； 注册登录后先充值5美金，用paypal绑定国内银行卡可以最低充值5美金，当然也有支付宝，支付宝要最低10美金。
 
 ![](./images/make_a_payment.png)
 
@@ -132,7 +132,7 @@ windows下ssh连接需要下载Xshell，百度搜一搜就能下载了，当然�
 
 下面就是精髓的部分了，感谢[@teddysun](https://github.com/teddysun)大佬制作的一键安装脚本，具体更多细节可查看博客：https://teddysun.com/486.html  (由于大佬的[退出](https://teddysun.com/548.html),所以下面的命令目前还可以使用，但是版本已经不再更新)
 
-#同时感谢[@peinuanqin-nus](https://github.com/zhaoweih/Shadowsocks-Tutorial/issues/72#issuecom#ent-3017717903) 提供的脚本修复方案
+同时感谢[@peinuanqin-nus](https://github.com/zhaoweih/Shadowsocks-Tutorial/issues/72#issuecomment-3017717903) 提供的脚本修复方案
 
 ```bash
 wget --no-check-certificate -O shadowsocks-all.sh https://raw.githubusercontent.com/zhaoweih/Shadowsocks-Tutorial/main/sh/shadowsocks-all.sh

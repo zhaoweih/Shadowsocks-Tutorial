@@ -1,12 +1,12 @@
 [🇨🇳 Chinese](./README.md)
 
-**[Table of Contents](https://github.com/zhaoweih/Shadowsocks-Tutorial/wiki/%E7%9B%AE%E5%BD%95)**
+**[Table of Contents](https://github.com/zhaoweih/Shadowsocks-Tutorial/wiki/%E7%9B%AE%E5%BD%95)** (in Chinese)
 
-> 🚀 Once you have Shadowsocks up and running, check out my [beginner's guide to accelerating Shadowsocks with kcptun](./kcptun_shadowsocks_tutorial.md)—it makes a noticeable difference.
+> 🚀 Once you have Shadowsocks up and running, check out my [beginner's guide to accelerating Shadowsocks with kcptun](./kcptun_shadowsocks_tutorial.md) (in Chinese)—it makes a noticeable difference.
 >
 > If you run into a problem you cannot resolve, email me at [zhaoweihao.dev@gmail.com](mailto:zhaoweihao.dev@gmail.com) or open an [issue](https://github.com/zhaoweih/Shadowsocks-Tutorial/issues).
 >
-> Developers who want faster Git clones can also read my [beginner's guide to using Shadowsocks as a Git proxy](./git/git_shadowsocks_readme.md).
+> Developers who want faster Git clones can also read my [beginner's guide to using Shadowsocks as a Git proxy](./git/git_shadowsocks_readme.md) (in Chinese).
 
 # Preface
 
@@ -24,15 +24,15 @@ You can rest easy, though. In my experience, both Vultr and DigitalOcean let you
 
 ### 1. Register and Log In
 
-[<img src="./images/logo_onwhite.svg" alt="alt text" title="vultr" style="zoom: 50%;" />](https://www.vultr.com/?ref=7370522)
+[<img src="./images/logo_onwhite.svg" alt="Vultr logo" title="Vultr" style="zoom: 50%;" />](https://www.vultr.com/?ref=7370522)
 
 Vultr referral link: https://www.vultr.com/?ref=7370522
 
-I recommend Vultr because it offers servers in Japan with low latency and low packet loss. After registering and signing in, add funds to your account. The minimum top-up is $5 when you pay through PayPal with a Chinese bank card, or $10 when you use Alipay.
+I recommend Vultr because it offers a wide choice of server locations with low latency and low packet loss, and supports hourly billing. After registering and signing in, add funds to your account. The minimum top-up is $5 when you pay through PayPal with a Chinese bank card, or $10 when you use Alipay.
 
 ![](./images/make_a_payment.png)
 
-### 2. Deploying the Server
+### 2. Deploy the Server
 
 Step 1: In the left sidebar, click **Compute** → **Instances**, then click the **Deploy Server** button to add a server.
 
@@ -86,31 +86,31 @@ I normally use a Mac, but because most people use Windows, I brought out my old 
 
 - **On a Mac, open Terminal and connect to your server with:**
 
-```bash
-ssh root@your_server_ip_address
-```
+  ```bash
+  ssh root@your_server_ip_address
+  ```
 
-**Once connected, skip the section on installing and running Xshell.**
+  **Once connected, skip the section on installing and running Xshell.**
 
 - **On Windows 10, you can use the built-in PowerShell application:**
 
-![](./images/powershell_windows_menu.png)
+  ![](./images/powershell_windows_menu.png)
 
-**Enter the following command:**
+  **Enter the following command:**
 
-```bash
-ssh root@your_server_ip_address
-```
+  ```bash
+  ssh root@your_server_ip_address
+  ```
 
-![](./images/powershell_run.png)
+  ![](./images/powershell_run.png)
 
-**Once connected, skip the section on installing and running Xshell.**
+  **Once connected, skip the section on installing and running Xshell.**
 
 ### Install and Run Xshell
 
 **Note: If the server responds to ping but Xshell cannot connect, the server's SSH port may be blocked. This happens frequently with Vultr's Japanese servers. Try a server in another region or use a different provider.**
 
-To connect over SSH from Windows, download Xshell; you can find it by searching Baidu. You may use another SSH client if you prefer, but this guide uses Xshell as an example. After installing it, select **File > New**.
+To connect over SSH from Windows, download Xshell from its official website. You may use another SSH client if you prefer, but this guide uses Xshell as an example. After installing it, select **File** → **New**.
 
 ![](./images/w-1.png)
 
@@ -132,7 +132,7 @@ After you sign in successfully, the screen should look like this:
 
 ![](./images/w-5.png)
 
-Now for the key step. Many thanks to [@teddysun](https://github.com/teddysun) for creating the one-click installation script. For more details, see https://teddysun.com/486.html. The commands below still work, but the original script is no longer maintained because [the author stepped away from the project](https://teddysun.com/548.html).
+Now for the key step. Many thanks to [@teddysun](https://github.com/teddysun) for creating the one-click installation script. For more details, see https://teddysun.com/486.html (in Chinese). The commands below still work, but the original script is no longer maintained because [the author stepped away from the project](https://teddysun.com/548.html).
 
 Thanks also to [@peinuanqin-nus](https://github.com/zhaoweih/Shadowsocks-Tutorial/issues/72#issuecomment-3017717903) for providing a fix for the script.
 
@@ -146,7 +146,7 @@ Copy and paste the commands above into Xshell. In Xshell, right-click to paste. 
 
 ![](./images/w-6.png)
 
-Press **Enter** to continue.
+Press Enter to continue.
 
 The script will ask which SS server implementation to install. This guide uses the libev version: enter **4** and press Enter.
 
@@ -208,11 +208,11 @@ Steps:
 
 1. Get an App Store account for a region outside mainland China.
 
-Guide to registering an Apple ID for another region: https://www.zhihu.com/question/26458172
+   Guide to registering an Apple ID for another region (in Chinese): https://www.zhihu.com/question/26458172
 
-(Many other guides are available online.)
+   (Many other guides are available online.)
 
-**Under Apple's policy, the `None` payment option may be unavailable unless your IP address matches the region in which you are registering. For example, registering a UK account may require a UK IP address. Use an IP address from the corresponding region during registration.**
+   **Under Apple's policy, the `None` payment option may be unavailable unless your IP address matches the region in which you are registering. For example, registering a UK account may require a UK IP address. Use an IP address from the corresponding region during registration.**
 
 2. Sign in to the App Store with the account for the other region.
 3. Search for **Potatso Lite** in the App Store and install it.
@@ -221,15 +221,13 @@ Other apps that support Shadowsocks will also work, but I recommend Potatso Lite
 
 - [Potatso Lite](https://itunes.apple.com/us/app/potatso-lite/id1239860606?mt=8)
 
-
-
 **The following example uses Windows:**
 
 Open the Windows link above and download the client:
 
 ![](./images/libev/9.png)
 
-Extract the archive and run `Shadowsocks.exe`. Right-click the airplane icon in the system tray, then select **Servers > Edit Servers**:
+Extract the archive and run `Shadowsocks.exe`. Right-click the airplane icon in the system tray, then select **Servers** → **Edit Servers**:
 
 ![](./images/edit_server.png)
 
@@ -261,7 +259,7 @@ Now for the moment of truth: enter `google.com` in your browser and press Enter.
 
 ## Configure Multiple Ports
 
-[How to Enable Multiple Ports in Shadowsocks](https://stanleyzhao.xyz/2019/06/01/%E5%A6%82%E4%BD%95%E5%90%AF%E7%94%A8Shadowsocks%E7%9A%84%E5%A4%9A%E7%AB%AF%E5%8F%A3/)
+[How to Enable Multiple Ports in Shadowsocks](https://stanleyzhao.xyz/2019/06/01/%E5%A6%82%E4%BD%95%E5%90%AF%E7%94%A8Shadowsocks%E7%9A%84%E5%A4%9A%E7%AB%AF%E5%8F%A3/) (in Chinese)
 
 ## Common Commands
 
@@ -311,9 +309,9 @@ Run the following command, then select the version you want to uninstall when pr
 ./shadowsocks-all.sh uninstall
 ```
 
-# Finally
+# Optional: Enable BBR
 
-The basic setup is now complete. If you want to improve the server connection, you can also enable BBR. See [this article](https://teddysun.com/489.html) for details.
+The basic setup is now complete. If you want to improve the server connection, you can also enable BBR. See [this article](https://teddysun.com/489.html) (in Chinese) for details.
 
 > Sign in as `root` and run the following command:
 >
@@ -327,19 +325,19 @@ The basic setup is now complete. If you want to improve the server connection, y
 
 Here are answers to some questions I have received by email.
 
-**[Resolved] 1. Problem: `-bash: wget: command not found`**
+**[Resolved] 1. `-bash: wget: command not found`**
 
 Environment: Linode server in Singapore running CentOS 7.
 
-Follow this article to install `wget`, then try again: https://www.wn789.com/5624.html
+Follow this article (in Chinese) to install `wget`, then try again: https://www.wn789.com/5624.html
 
 **[Resolved] 2. Google Scholar reports: "We are sorry, but your computer or network may be sending automated queries. To protect our users, we can't process your request right now."**
 
-Google uses anti-proxy and anti-bot systems, so it may identify many VPS IP addresses as proxies. If this happens, switch to another server. If you do not have another server available, you can use a **Google Scholar mirror**.
+Google uses anti-proxy and anti-bot systems, so many VPS IP addresses get flagged as proxies. If this happens, switch to another server. If you do not have another server available, you can use a **Google Scholar mirror**.
 
 **[Resolved] 3. `[Error] Failed to install python`**
 
-The install script listed the Python 2 package names (`python`, `python-dev`, `python-setuptools`) as dependencies, but those packages were **removed in Debian 11 and Ubuntu 20.04**. apt cannot find them and aborts, so the install stops there even when you picked the libev version.
+The install script listed the Python 2 package names (`python`, `python-dev`, `python-setuptools`) as dependencies, but those packages were **removed in Debian 11 and Ubuntu 20.04**. `apt` cannot find them and aborts, so the install stops there even if you choose the libev version.
 
 This is now fixed: the script checks whether the package manager offers the `python` package and falls back to the `python3` packages when it is unavailable. Re-download the script if you are running an older copy. See [#27](https://github.com/zhaoweih/Shadowsocks-Tutorial/issues/27).
 
@@ -357,7 +355,7 @@ After running the command, use `ufw status` to check the firewall status. An `in
 
 ![](./images/firewall_inactive.png)
 
-[Check online whether a port is open](https://tool.chinaz.com/port)
+[Check online whether a port is open](https://tool.chinaz.com/port) (in Chinese)
 
 # Discussion
 
@@ -371,7 +369,7 @@ After running the command, use `ufw status` to check the firewall status. An `in
 
 To learn more about Shadowsocks and how VPNs, VPSs, and proxies relate to one another, read the following article:
 
-- [A Brief Introduction to the Relationship and Differences between VPN, VPS, Proxy, and Shadowsocks](https://medium.com/@thomas_summon/%E6%B5%85%E8%B0%88vpn-vps-proxy%E4%BB%A5%E5%8F%8Ashadowsocks%E4%B9%8B%E9%97%B4%E7%9A%84%E8%81%94%E7%B3%BB%E5%92%8C%E5%8C%BA%E5%88%AB-b0198f92db1b)
+- [A Brief Introduction to the Relationship and Differences between VPN, VPS, Proxy, and Shadowsocks](https://medium.com/@thomas_summon/%E6%B5%85%E8%B0%88vpn-vps-proxy%E4%BB%A5%E5%8F%8Ashadowsocks%E4%B9%8B%E9%97%B4%E7%9A%84%E8%81%94%E7%B3%BB%E5%92%8C%E5%8C%BA%E5%88%AB-b0198f92db1b) (in Chinese)
 
 # Suggestions
 
