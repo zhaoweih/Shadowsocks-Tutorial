@@ -12,6 +12,8 @@
 
 为什么要做这个库？因为有句话说“不会翻墙的程序员不是好程序员”，但是某些原因，翻墙可是越来越难了，我之前是用某灯，但是自从上个月开始某灯也不稳定了；我还以为可以和某灯相宿相飞一段时间的，后来就投靠了Shadowsocks了，为什么会选择Shadowsocks呢，因为可以自己搭建服务器，不再受牵制，而且由于是个人服务器被封IP的几率也不会很大；当然你也可以和自己信任的人共享使用，但是Shadowsocks的教程网络上真是参次不齐，很容易误导那些只想翻墙而不是要了解它原理的人，所以我就蹦出个想法：做个几乎是一键式的傻瓜Shadowsocks（以下简称ss）搭建教程给小白们，让大家都能共享自由的互联网。
 
+如今很多开发者和用户也会自建个人 VPS 来访问 Google、GitHub 以及 **ChatGPT**、**Claude**、**Gemini** 等主流 AI 工具——相比多人共用的公共节点，独立 IP 通常更稳定，也更不容易触发风控。
+
 # 开始
 
 ## 购买VPS服务器
@@ -43,6 +45,8 @@ Vultr推荐链接：https://www.vultr.com/?ref=7370522
 ![](./images/choose_type.png)
 
 第二步：在打开的页面选择德国Frankfurt服务器 (由于日本服务器滥用导致很多IP被封了，可以选择欧洲服务器，例如法国、德国等) ，如果喜欢其他服务器也可以选择，后续操作是一样一样的
+
+> 💡 **AI 用户选区提示**：如果你主要用于访问 **ChatGPT**、**Claude**、**Gemini** 等 AI 服务，建议选择美国、新加坡、日本或欧洲（如德国、法国、英国）节点，避免选择香港等不受这些 AI 平台支持的地区。
 
 ![](./images/choose_location.png)
 
@@ -255,11 +259,13 @@ PAC模式就是访问国内网站会走国内IP，访问被封的网站走服务
 
 这里建议选择PAC模式，PAC的地址都是保存在[gfwlist](https://github.com/gfwlist/gfwlist)
 
+如果使用 **ChatGPT**、**Claude**、**Gemini** 等 AI 网站或 API 时在 PAC 模式下无法打开或提示地区限制，可以切换为**全局模式**。
+
 希望大家遇到PAC无法访问的网站多上去提issues。
 
 ### 神圣时刻
 
-接着最神圣的时刻来了，在浏览器输入google.com，回车，蹦，谷歌回来了
+接着最神圣的时刻来了，在浏览器输入 google.com，回车，蹦，谷歌回来了；同样也可以打开 **ChatGPT**、**Claude** 或 **Gemini** 试试看。
 
 ![](./images/w-16.png)
 
@@ -358,6 +364,14 @@ sudo ufw disable
 ![](./images/firewall_inactive.png)
 
 [在线检查端口是否开放](https://tool.chinaz.com/port)
+
+**[已解决]5.无法访问 ChatGPT / Claude / Gemini，或提示地区不支持、IP 被风控**
+
+常见原因主要有三个：
+
+1. **服务器地区不在支持列表**：**ChatGPT**、**Claude**、**Gemini** 均不支持香港等地区，建议更换为美国、新加坡、德国、法国、英国或日本等支持地区的服务器。
+2. **PAC 规则未覆盖新域名**：部分 AI 网页端或 API 域名可能尚未收录在 `gfwlist` 中，可先切换为**全局模式**测试。
+3. **VPS 机房 IP 被风控**：部分云厂商的 IP 段可能被 OpenAI、Anthropic 或 Google 标记为代理/数据中心 IP。由于 Vultr 按小时计费，可以直接删除当前服务器并重新部署以获取新的 IP。
 
 # 讨论
 ## Discord

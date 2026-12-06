@@ -14,6 +14,8 @@ Why did I create this repository? There is a saying that "a programmer who canno
 
 Shadowsocks tutorials on the internet vary widely in quality and can easily confuse people who simply want to get connected without first learning how everything works. That gave me the idea for this beginner-friendly, almost one-click guide to setting up Shadowsocks (abbreviated as SS below), so that more people can enjoy an open internet.
 
+Today, many developers and users also set up a personal VPS to access Google, GitHub, and AI tools such as **ChatGPT**, **Claude**, and **Gemini**. Compared with crowded shared VPNs, a dedicated IP is generally more stable and less likely to trigger rate limits or account restrictions.
+
 # Getting Started
 
 ## Purchase a VPS
@@ -47,6 +49,8 @@ Select **Cloud Compute**.
 ![](./images/choose_type.png)
 
 Step 2: Select Frankfurt, Germany. Many IP addresses assigned to Japanese servers have been blocked due to abuse, so consider choosing a European location such as France or Germany. You can choose another location if you prefer; the remaining steps are the same.
+
+> 💡 **Tip for AI users**: If you plan to use **ChatGPT**, **Claude**, or **Gemini**, choose a supported region such as the United States, Singapore, Japan, or Europe (for example, Germany, France, or the UK), and avoid unsupported regions such as Hong Kong.
 
 ![](./images/choose_location.png)
 
@@ -247,11 +251,13 @@ In global mode, all requests sent to the local proxy go through your server.
 
 I recommend PAC mode. Its routing rules are maintained in [gfwlist](https://github.com/gfwlist/gfwlist).
 
+If an AI service such as **ChatGPT**, **Claude**, or **Gemini** fails to load or shows a region error in PAC mode, try switching to **global mode**.
+
 If a website remains inaccessible in PAC mode, please report it to the gfwlist project.
 
 ### The Moment of Truth
 
-Now for the moment of truth: enter `google.com` in your browser and press Enter. Voilà—Google is back!
+Now for the moment of truth: enter `google.com` in your browser and press Enter. Voilà—Google is back! You can also test **ChatGPT**, **Claude**, or **Gemini**.
 
 ![](./images/w-16.png)
 
@@ -356,6 +362,14 @@ After running the command, use `ufw status` to check the firewall status. An `in
 ![](./images/firewall_inactive.png)
 
 [Check online whether a port is open](https://tool.chinaz.com/port) (in Chinese)
+
+**[Resolved] 5. Cannot access ChatGPT, Claude, or Gemini, or seeing region / IP block errors**
+
+There are three common causes:
+
+1. **Unsupported server region**: **ChatGPT**, **Claude**, and **Gemini** do not support certain regions such as Hong Kong. Switch to a server in a supported region such as the US, Singapore, Germany, France, the UK, or Japan.
+2. **Domain not covered by PAC rules**: Some AI web apps or API domains may not yet be included in `gfwlist`. Switch to **global mode** to test.
+3. **Datacenter IP flagged**: Some cloud provider IP ranges are flagged or rate-limited by OpenAI, Anthropic, or Google. Because Vultr bills by the hour, you can delete the server and deploy a new one to obtain a fresh IP address.
 
 # Discussion
 
