@@ -1,4 +1,4 @@
-[🇨🇳 Chinese](./README.md)
+[🇨🇳 中文](./README.md)
 
 **[Table of Contents](https://github.com/zhaoweih/Shadowsocks-Tutorial/wiki/%E7%9B%AE%E5%BD%95)** (in Chinese)
 
@@ -22,7 +22,7 @@ As the saying goes, getting started is the hardest part. Buying a VPS is not esp
 
 You can rest easy, though. In my experience, both Vultr and DigitalOcean let you deploy and delete servers at any time and bill by the hour. A basic server costs about $5 per month, or roughly $0.007 per hour. Even if you happen to receive an IP address that is already blocked, you can delete the server after spending only about $0.10. If I could afford that as a broke student, so can you—what are you waiting for?
 
-### 1. Register and Log In
+### 1. Register and Sign In
 
 [<img src="./images/logo_onwhite.svg" alt="Vultr logo" title="Vultr" style="zoom: 50%;" />](https://www.vultr.com/?ref=7370522)
 
@@ -132,7 +132,7 @@ After you sign in successfully, the screen should look like this:
 
 ![](./images/w-5.png)
 
-Now for the key step. Many thanks to [@teddysun](https://github.com/teddysun) for creating the one-click installation script. For more details, see https://teddysun.com/486.html (in Chinese). The commands below still work, but the original script is no longer maintained because [the author stepped away from the project](https://teddysun.com/548.html).
+Now for the key step. Many thanks to [@teddysun](https://github.com/teddysun) for creating the one-click installation script. For more details, see https://teddysun.com/486.html (in Chinese). The commands below still work, but the original script is no longer maintained because [the author stepped away from the project](https://teddysun.com/548.html) (in Chinese).
 
 Thanks also to [@peinuanqin-nus](https://github.com/zhaoweih/Shadowsocks-Tutorial/issues/72#issuecomment-3017717903) for providing a fix for the script.
 
@@ -178,7 +178,7 @@ Take a screenshot so you do not lose these details: the server IP address, port,
 
 ![](./images/libev/7.png)
 
-⚠️ Finally, disable the system firewall by pasting the following command and pressing Enter:
+⚠️ **Note:** Finally, disable the system firewall by pasting the following command and pressing Enter:
 
 ```bash
 sudo ufw disable
@@ -212,7 +212,7 @@ Steps:
 
    (Many other guides are available online.)
 
-   **Under Apple's policy, the `None` payment option may be unavailable unless your IP address matches the region in which you are registering. For example, registering a UK account may require a UK IP address. Use an IP address from the corresponding region during registration.**
+   **Under Apple's policy, the `None` payment option may be unavailable unless your IP address matches the region in which you are registering. For example, registering a UK account may require a UK IP address. Use a proxy or VPN with an IP address from the corresponding region during registration.**
 
 2. Sign in to the App Store with the account for the other region.
 3. Search for **Potatso Lite** in the App Store and install it.
@@ -227,7 +227,7 @@ Open the Windows link above and download the client:
 
 ![](./images/libev/9.png)
 
-Extract the archive and run `Shadowsocks.exe`. Right-click the airplane icon in the system tray, then select **Servers** → **Edit Servers**:
+Extract the archive and run `Shadowsocks.exe`. Right-click the paper airplane icon in the system tray, then select **Servers** → **Edit Servers**:
 
 ![](./images/edit_server.png)
 
@@ -337,7 +337,7 @@ Google uses anti-proxy and anti-bot systems, so many VPS IP addresses get flagge
 
 **[Resolved] 3. `[Error] Failed to install python`**
 
-The install script listed the Python 2 package names (`python`, `python-dev`, `python-setuptools`) as dependencies, but those packages were **removed in Debian 11 and Ubuntu 20.04**. `apt` cannot find them and aborts, so the install stops there even if you choose the libev version.
+The install script listed the Python 2 package names (`python`, `python-dev`, `python-setuptools`) as dependencies, but those packages were **removed starting in Debian 11 and Ubuntu 20.04**. `apt` cannot find them and aborts, so the install stops there even if you choose the libev version.
 
 This is now fixed: the script checks whether the package manager offers the `python` package and falls back to the `python3` packages when it is unavailable. Re-download the script if you are running an older copy. See [#27](https://github.com/zhaoweih/Shadowsocks-Tutorial/issues/27).
 
