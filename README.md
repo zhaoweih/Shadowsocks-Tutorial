@@ -12,7 +12,7 @@
 
 为什么要做这个库？因为有句话说“不会翻墙的程序员不是好程序员”，但是某些原因，翻墙可是越来越难了，我之前是用某灯，但是自从上个月开始某灯也不稳定了；我还以为可以和某灯相宿相飞一段时间的，后来就投靠了Shadowsocks了，为什么会选择Shadowsocks呢，因为可以自己搭建服务器，不再受牵制，而且由于是个人服务器被封IP的几率也不会很大；当然你也可以和自己信任的人共享使用，但是Shadowsocks的教程网络上真是参次不齐，很容易误导那些只想翻墙而不是要了解它原理的人，所以我就蹦出个想法：做个几乎是一键式的傻瓜Shadowsocks（以下简称ss）搭建教程给小白们，让大家都能共享自由的互联网。
 
-如今不管是日常查资料，还是访问 ChatGPT、Claude、Gemini 等 AI 工具，稳定的网络环境都很重要（涉及 AI 平台的地区限制与机房 IP 风控差异，可先查看文末 [Q&A](#qa) 说明）。
+如果你平时用 ChatGPT、Claude 或 Gemini 查资料、写代码，建议在购买 VPS 前先看看[这几个常见问题](#ai-tools)，了解哪些问题可以通过调整代理设置解决。
 
 # 开始
 
@@ -361,13 +361,21 @@ sudo ufw disable
 
 [在线检查端口是否开放](https://tool.chinaz.com/port)
 
-**[常见说明]5.搭建完成后可以访问 ChatGPT、Claude、Gemini 吗？**
+<a name="ai-tools"></a>
 
-大部分情况下可以访问，但需要注意以下三点：
+**5. ChatGPT、Claude、Gemini 访问问题**
 
-1. **服务器地区选择**：务必选择服务支持的地区（如美国、日本、新加坡、英国等），避开香港等不受支持的地区（注意 Vultr 日本节点被封概率相对高，按实际连通性测试为准）。
-2. **机房 IP 风控差异**：Vultr、DigitalOcean 等属于数据中心（机房）IP。访问 **ChatGPT** 和 **Gemini** 通常可用，但偶发需要人机验证；**Claude（Anthropic）对机房 IP 风控非常严格**，容易出现无法访问甚至封号，不建议直接用普通机房 IP 注册或重度使用 Claude。
-3. **代理模式**：部分 AI 域名可能未及时收录在旧的 PAC（gfwlist）规则中。如果 PAC 模式下打不开 `chatgpt.com`、`claude.ai` 或 `gemini.google.com`，可先切换为**全局模式**测试，或在客户端规则中手动添加对应域名。
+**能打开 Google，为什么 AI 网站还是连不上？**
+
+PAC 模式会根据网址决定是否走代理。先检查当前规则是否覆盖你要访问的域名，例如 `chatgpt.com`、`claude.ai` 或 `gemini.google.com`。如果临时切换到全局模式后能打开，切回 PAC 模式，更新规则再试。
+
+**页面提示“所在地区不受支持”，换一台 VPS 就能解决吗？**
+
+不一定。搭好 Shadowsocks 并不保证能使用这些服务。购买 VPS 前，先查看各平台支持的地区和使用条件：[ChatGPT](https://help.openai.com/en/articles/7947663-chatgpt-and-openai-api-supported-countries-and-territories)、[Claude](https://www.anthropic.com/legal/supported-regions)、[Gemini 网页版](https://support.google.com/gemini/answer/13575153?hl=zh-Hans)。
+
+**浏览器能打开 Claude，为什么终端里的 Claude Code 连不上？**
+
+浏览器的代理设置不一定对终端生效。检查启动 Claude Code 的终端里有没有设置 `HTTPS_PROXY` 或 `HTTP_PROXY`。Claude Code 不支持直接使用 SOCKS 代理。如果客户端提供 HTTP 代理端口，请使用该端口，具体设置见 [Claude Code 网络配置文档](https://code.claude.com/docs/en/network-config)。
 
 # 讨论
 ## Discord

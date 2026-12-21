@@ -14,6 +14,8 @@ Why did I create this repository? There is a saying that "a programmer who canno
 
 Shadowsocks tutorials on the internet vary widely in quality and can easily confuse people who simply want to get connected without first learning how everything works. That gave me the idea for this beginner-friendly, almost one-click guide to setting up Shadowsocks (abbreviated as SS below), so that more people can enjoy an open internet.
 
+If you use ChatGPT, Claude, or Gemini for research or coding, check the [troubleshooting tips](#ai-tools) before buying a VPS to see which issues a proxy can help with.
+
 # Getting Started
 
 ## Purchase a VPS
@@ -356,6 +358,22 @@ After running the command, use `ufw status` to check the firewall status. An `in
 ![](./images/firewall_inactive.png)
 
 [Check online whether a port is open](https://tool.chinaz.com/port) (in Chinese)
+
+<a name="ai-tools"></a>
+
+**5. Troubleshooting ChatGPT, Claude, and Gemini**
+
+**Why can I open Google but not the AI service I want to use?**
+
+In PAC mode, your browser decides whether to use the proxy for each URL. Check whether your rules cover the domain you need, such as `chatgpt.com`, `claude.ai`, or `gemini.google.com`. If the site loads when you temporarily switch to global mode, switch back to PAC mode, update your rules, and try again.
+
+**Will switching to a different VPS fix an “unsupported region” error?**
+
+A different VPS cannot guarantee access. Before buying one, check the supported regions and eligibility requirements for [ChatGPT](https://help.openai.com/en/articles/7947663-chatgpt-and-openai-api-supported-countries-and-territories), [Claude](https://www.anthropic.com/legal/supported-regions), and the [Gemini web app](https://support.google.com/gemini/answer/13575153?hl=en).
+
+**Why does Claude work in my browser while Claude Code fails to connect in my terminal?**
+
+Your terminal may use different proxy settings from your browser. Check `HTTPS_PROXY` and `HTTP_PROXY` in the terminal where you start Claude Code. Claude Code does not support SOCKS proxies directly. If your client provides an HTTP proxy port, use that port. See the [Claude Code network configuration guide](https://code.claude.com/docs/en/network-config) for details.
 
 # Discussion
 
