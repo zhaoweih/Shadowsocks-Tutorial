@@ -1,3 +1,5 @@
+![Shadowsocks Tutorial · Merry Christmas! A paper plane flies over a snowy cabin and a Christmas tree lit with fairy lights.](./images/christmas.svg)
+
 [🇨🇳 中文](./README.md)
 
 **[Table of Contents](https://github.com/zhaoweih/Shadowsocks-Tutorial/wiki/%E7%9B%AE%E5%BD%95)** (in Chinese)

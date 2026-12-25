@@ -1,3 +1,5 @@
+![Shadowsocks 教程 · 圣诞快乐！纸飞机飞过雪夜小屋和挂满彩灯的圣诞树](./images/christmas.svg)
+
 [🌏English](./README_en.md)
 
 **[全部文章目录](https://github.com/zhaoweih/Shadowsocks-Tutorial/wiki/%E7%9B%AE%E5%BD%95)**
