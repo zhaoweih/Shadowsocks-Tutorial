@@ -14,6 +14,8 @@ Why did I create this repository? There is a saying that "a programmer who canno
 
 Shadowsocks tutorials on the internet vary widely in quality and can easily confuse people who simply want to get connected without first learning how everything works. That gave me the idea for this beginner-friendly, almost one-click guide to setting up Shadowsocks (abbreviated as SS below), so that more people can enjoy an open internet.
 
+Today, many developers and everyday users also set up a personal VPS proxy to access AI platforms such as **ChatGPT (OpenAI)**, **Claude (Anthropic)**, **Gemini (Google)**, **Grok**, and **Perplexity**, as well as AI coding tools like **Claude Code**, **Cursor**, **Codex**, **GitHub Copilot**, and LLM APIs. Compared with crowded shared nodes, a dedicated personal server IP is generally more stable and less likely to trigger regional blocks or anti-abuse restrictions on AI services.
+
 # Getting Started
 
 ## Purchase a VPS
@@ -47,6 +49,8 @@ Select **Cloud Compute**.
 ![](./images/choose_type.png)
 
 Step 2: Select Frankfurt, Germany. Many IP addresses assigned to Japanese servers have been blocked due to abuse, so consider choosing a European location such as France or Germany. You can choose another location if you prefer; the remaining steps are the same.
+
+> 💡 **Region tip for AI services**: If you plan to use **ChatGPT**, **Claude**, **Gemini**, **Grok**, or the **OpenAI / Claude / Gemini API**, pick a supported region such as the United States, Singapore, Germany, France, the UK, or Japan, and avoid unsupported regions such as Hong Kong.
 
 ![](./images/choose_location.png)
 
@@ -247,11 +251,13 @@ In global mode, all requests sent to the local proxy go through your server.
 
 I recommend PAC mode. Its routing rules are maintained in [gfwlist](https://github.com/gfwlist/gfwlist).
 
+If an AI web app or tool such as **ChatGPT**, **Claude**, **Gemini**, **Cursor**, or **Claude Code** fails to connect or reports a regional restriction in PAC mode, try switching to **global mode** (for CLI-based AI tools, also configure proxy environment variables in your terminal—see the Q&A below).
+
 If a website remains inaccessible in PAC mode, please report it to the gfwlist project.
 
 ### The Moment of Truth
 
-Now for the moment of truth: enter `google.com` in your browser and press Enter. Voilà—Google is back!
+Now for the moment of truth: enter `google.com` in your browser and press Enter. Voilà—Google is back! You can also try opening **ChatGPT**, **Claude**, or **Gemini** to verify access.
 
 ![](./images/w-16.png)
 
@@ -356,6 +362,21 @@ After running the command, use `ufw status` to check the firewall status. An `in
 ![](./images/firewall_inactive.png)
 
 [Check online whether a port is open](https://tool.chinaz.com/port) (in Chinese)
+
+**[Resolved] 5. Cannot access ChatGPT, Claude, Gemini, Cursor, or Claude Code, or seeing region / IP block errors**
+
+Common causes and fixes:
+
+1. **Unsupported server region**: Major AI services including **ChatGPT (OpenAI)**, **Claude (Anthropic)**, and **Gemini (Google)** do not support certain regions such as Hong Kong. Switch to a VPS in a supported region such as the US, Singapore, Germany, France, the UK, or Japan.
+2. **AI domains missing from PAC rules**: Some AI web apps, authentication endpoints, or LLM API domains may not yet be covered by `gfwlist`. Switch to **global mode** to test.
+3. **CLI AI tools ignore the system proxy**: If Claude or ChatGPT works in your browser but **Claude Code**, **Codex**, or scripts calling the **OpenAI / Anthropic / Gemini API** fail to connect, your terminal is likely not inheriting the system proxy. Set the proxy environment variables in your shell (replace the port with the local HTTP proxy port configured in your Shadowsocks client):
+
+   ```bash
+   export HTTP_PROXY=http://127.0.0.1:1080
+   export HTTPS_PROXY=http://127.0.0.1:1080
+   ```
+
+4. **Datacenter IP flagged**: Some cloud provider IP ranges are flagged by OpenAI, Anthropic, or Google, triggering CAPTCHAs, rate limits, or access blocks. Because Vultr bills by the hour, you can destroy the current instance and deploy a new one to get a fresh IP address.
 
 # Discussion
 
