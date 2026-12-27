@@ -12,6 +12,8 @@
 
 为什么要做这个库？因为有句话说“不会翻墙的程序员不是好程序员”，但是某些原因，翻墙可是越来越难了，我之前是用某灯，但是自从上个月开始某灯也不稳定了；我还以为可以和某灯相宿相飞一段时间的，后来就投靠了Shadowsocks了，为什么会选择Shadowsocks呢，因为可以自己搭建服务器，不再受牵制，而且由于是个人服务器被封IP的几率也不会很大；当然你也可以和自己信任的人共享使用，但是Shadowsocks的教程网络上真是参次不齐，很容易误导那些只想翻墙而不是要了解它原理的人，所以我就蹦出个想法：做个几乎是一键式的傻瓜Shadowsocks（以下简称ss）搭建教程给小白们，让大家都能共享自由的互联网。
 
+如今越来越多开发者和普通用户也会自建个人 VPS 代理来使用海外 AI 服务，例如 **ChatGPT（OpenAI）**、**Claude（Anthropic）**、**Gemini（Google）**、**Grok**、**Perplexity**，以及 **Claude Code**、**Cursor**、**Codex**、**GitHub Copilot** 等 AI 编程工具和大模型 API。相比多人共用的公共节点，独享个人服务器 IP 通常更稳定，也更不容易触发 AI 平台的地区限制或风控。
+
 # 开始
 
 ## 购买VPS服务器
@@ -43,6 +45,8 @@ Vultr推荐链接：https://www.vultr.com/?ref=7370522
 ![](./images/choose_type.png)
 
 第二步：在打开的页面选择德国Frankfurt服务器 (由于日本服务器滥用导致很多IP被封了，可以选择欧洲服务器，例如法国、德国等) ，如果喜欢其他服务器也可以选择，后续操作是一样一样的
+
+> 💡 **AI 服务选区建议**：如果你主要用于访问 **ChatGPT**、**Claude**、**Gemini**、**Grok** 等 AI 平台或调用 **OpenAI / Claude / Gemini API**，建议选择美国、新加坡、德国、法国、英国或日本等支持地区，避免选择香港等不受主流 AI 平台支持的地区。
 
 ![](./images/choose_location.png)
 
@@ -255,11 +259,13 @@ PAC模式就是访问国内网站会走国内IP，访问被封的网站走服务
 
 这里建议选择PAC模式，PAC的地址都是保存在[gfwlist](https://github.com/gfwlist/gfwlist)
 
+如果访问 **ChatGPT**、**Claude**、**Gemini** 等 AI 网站或使用 **Cursor**、**Claude Code** 等 AI 工具时在 PAC 模式下无法连接或提示地区限制，可以切换为**全局模式**（命令行 AI 工具还需在终端配置代理环境变量，详见下方 Q&A）。
+
 希望大家遇到PAC无法访问的网站多上去提issues。
 
 ### 神圣时刻
 
-接着最神圣的时刻来了，在浏览器输入google.com，回车，蹦，谷歌回来了
+接着最神圣的时刻来了，在浏览器输入google.com，回车，蹦，谷歌回来了；同样也可以打开 **ChatGPT**、**Claude** 或 **Gemini** 测试一下是否正常访问。
 
 ![](./images/w-16.png)
 
@@ -358,6 +364,21 @@ sudo ufw disable
 ![](./images/firewall_inactive.png)
 
 [在线检查端口是否开放](https://tool.chinaz.com/port)
+
+**[已解决]5.无法访问 ChatGPT / Claude / Gemini / Cursor / Claude Code，或提示地区不支持、IP 被风控**
+
+常见原因及排查方法：
+
+1. **服务器地区不在支持列表**：**ChatGPT（OpenAI）**、**Claude（Anthropic）**、**Gemini（Google）** 等主流 AI 服务不支持香港等地区，建议选择美国、新加坡、德国、法国、英国或日本等支持地区的 VPS 节点。
+2. **PAC 规则未覆盖部分 AI 域名**：部分 AI 网页端、认证接口或大模型 API 域名可能尚未收录在 `gfwlist` 中，可先切换为**全局模式**排查。
+3. **终端 AI 工具不走系统代理**：在浏览器可以打开 Claude / ChatGPT，但 **Claude Code**、**Codex** 或调用 **OpenAI / Anthropic / Gemini API** 的命令行脚本连不上时，通常是因为终端不会自动继承系统代理，需要在终端设置代理环境变量（端口请按本地 Shadowsocks 客户端实际监听端口填写）：
+
+   ```bash
+   export HTTP_PROXY=http://127.0.0.1:1080
+   export HTTPS_PROXY=http://127.0.0.1:1080
+   ```
+
+4. **VPS 数据中心 IP 被风控**：部分云厂商机房 IP 段可能被 OpenAI、Anthropic 或 Google 标记为代理 IP，导致弹验证码、限流或拒绝访问。由于 Vultr 按小时计费，可以直接销毁当前实例并重新部署以更换新的 IP。
 
 # 讨论
 ## Discord
