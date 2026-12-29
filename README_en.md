@@ -10,17 +10,17 @@
 
 # Preface
 
-Why did I create this repository? There is a saying that "a programmer who cannot get past the Great Firewall is not a good programmer." For various reasons, however, doing so has become increasingly difficult. I used to rely on another service, but it became unstable starting last month, so I switched to Shadowsocks. I chose Shadowsocks because it lets you run your own server instead of depending on someone else's service. A personal server is also less likely to have its IP address blocked, and you can share it with people you trust.
+Why did I create this repository? There is a saying that "a programmer who cannot get past the Great Firewall is not a good programmer." For various reasons, however, doing so has become increasingly difficult. The service I was using became unreliable the month before I wrote this guide. I'd hoped to stick with it a little longer, but I ended up switching to Shadowsocks. I chose Shadowsocks because it lets you run your own server instead of depending on someone else's service. A personal server is also less likely to have its IP address blocked, and you can share it with people you trust.
 
-Shadowsocks tutorials on the internet vary widely in quality and can easily confuse people who simply want to get connected without first learning how everything works. That gave me the idea for this beginner-friendly, almost one-click guide to setting up Shadowsocks (abbreviated as SS below), so that more people can enjoy an open internet.
+Shadowsocks tutorials on the internet vary widely in quality and can easily confuse people who simply want to get connected without first learning how everything works. That's why I wrote this guide for beginners. My goal was to make setting up Shadowsocks (SS) almost as easy as clicking a button so more people could enjoy an open internet.
 
 # Getting Started
 
 ## Purchase a VPS
 
-As the saying goes, getting started is the hardest part. Buying a VPS is not especially difficult, but taking that first step can feel daunting. I had never purchased a server before either, so I was hesitant to try something unfamiliar.
+As the saying goes, getting started is the hardest part. Buying a virtual private server (VPS) is fairly straightforward. What made me hesitate was paying for something I'd never tried before.
 
-You can rest easy, though. In my experience, both Vultr and DigitalOcean let you deploy and delete servers at any time and bill by the hour. A basic server costs about $5 per month, or roughly $0.007 per hour. Even if you happen to receive an IP address that is already blocked, you can delete the server after spending only about $0.10. If I could afford that as a broke student, so can you—what are you waiting for?
+You can rest easy, though. In my experience, both Vultr and DigitalOcean let you deploy and delete servers at any time and bill by the hour. A basic server costs about $5 per month, or roughly $0.007 per hour. If the IP address you get is already blocked, you can delete the server right away. That should cost only about $0.10. Even on a student budget, I could afford to give it a try.
 
 ### 1. Register and Sign In
 
@@ -28,7 +28,7 @@ You can rest easy, though. In my experience, both Vultr and DigitalOcean let you
 
 Vultr referral link: https://www.vultr.com/?ref=7370522
 
-I recommend Vultr because it offers a wide choice of server locations with low latency and low packet loss, and supports hourly billing. After registering and signing in, add funds to your account. The minimum top-up is $5 when you pay through PayPal with a Chinese bank card, or $10 when you use Alipay.
+I recommend Vultr for its many server locations, low latency, low packet loss, and hourly billing. After registering and signing in, add funds to your account. The minimum deposit is $5 if you use PayPal with a linked bank card issued in mainland China, or $10 if you use Alipay.
 
 ![](./images/make_a_payment.png)
 
@@ -50,11 +50,11 @@ Step 2: Select Frankfurt, Germany. Many IP addresses assigned to Japanese server
 
 ![](./images/choose_location.png)
 
-Step 3: For the operating system, select **Debian 12 x64** from the Debian drop-down menu.
+Step 3: For the operating system, I recommend selecting **Debian 12 x64** from the Debian drop-down menu.
 
 ![](./images/choose_system.png)
 
-Step 4: Choose a plan. SS does not require a powerful server, so the entry-level $5-per-month plan is enough. The $2.50 plan always seems to be sold out, but grab it if it is available—you may not get another chance!
+Step 4: Choose a plan. SS does not require a powerful server, so the $5 monthly plan is all you need. The $2.50 plan always seems to be sold out, but grab it if it is available—you may not get another chance!
 
 ![](./images/choose_plan.png)
 
@@ -74,7 +74,7 @@ Step 7: Copy the IP address and password. You will need them later.
 
 ![](./images/server_info.png)
 
-Step 8: Once the server is running, check whether its IP address is blocked. Open Command Prompt or a terminal and run `ping` followed by the server's IP address. For example, if the address is `8.8.8.8`, run `ping 8.8.8.8`. A response like the one below means that the IP address is reachable. An occasional `Request timed out` message only indicates packet loss, but if every request times out, delete the server and deploy a new one.
+Step 8: Once the server is running, check whether its IP address is blocked. Open Command Prompt or a terminal and run `ping` followed by the server's IP address. For example, if the address is `8.8.8.8`, run `ping 8.8.8.8`. A response like the one below means that the IP address is reachable. An occasional `Request timed out` message can indicate packet loss and is usually nothing to worry about. If every request times out, delete the server and deploy a new one.
 
 ![](./images/10.png)
 
@@ -110,7 +110,7 @@ I normally use a Mac, but because most people use Windows, I brought out my old 
 
 **Note: If the server responds to ping but Xshell cannot connect, the server's SSH port may be blocked. This happens frequently with Vultr's Japanese servers. Try a server in another region or use a different provider.**
 
-To connect over SSH from Windows, download Xshell from its official website. You may use another SSH client if you prefer, but this guide uses Xshell as an example. After installing it, select **File** → **New**.
+You can use any SSH client on Windows. For this example, download Xshell from its official website, install it, and select **File** → **New**.
 
 ![](./images/w-1.png)
 
@@ -142,7 +142,7 @@ chmod +x shadowsocks-all.sh
 ./shadowsocks-all.sh 2>&1 | tee shadowsocks-all.log
 ```
 
-Copy and paste the commands above into Xshell. In Xshell, right-click to paste. A large amount of output will appear before the script pauses at the following prompt:
+Paste the commands above into your SSH session. If you're using Xshell, right-click to paste. The script will display several lines of output and then pause at the prompt shown below.
 
 ![](./images/w-6.png)
 
@@ -241,13 +241,13 @@ Finally, make sure PAC mode is enabled:
 
 Here is a quick explanation of PAC and global modes:
 
-In PAC mode, connections to Chinese websites go directly through your local network, while connections to blocked websites go through your server.
+In PAC mode, you connect directly to websites in mainland China, while connections to blocked websites go through your server.
 
 In global mode, all requests sent to the local proxy go through your server.
 
 I recommend PAC mode. Its routing rules are maintained in [gfwlist](https://github.com/gfwlist/gfwlist).
 
-If a website remains inaccessible in PAC mode, please report it to the gfwlist project.
+If a website remains inaccessible in PAC mode, please open an issue in the gfwlist repository.
 
 ### The Moment of Truth
 
@@ -337,7 +337,7 @@ Google uses anti-proxy and anti-bot systems, so many VPS IP addresses get flagge
 
 **[Resolved] 3. `[Error] Failed to install python`**
 
-The install script listed the Python 2 package names (`python`, `python-dev`, `python-setuptools`) as dependencies, but those packages were **removed starting in Debian 11 and Ubuntu 20.04**. `apt` cannot find them and aborts, so the install stops there even if you choose the libev version.
+The installation script listed the Python 2 package names (`python`, `python-dev`, `python-setuptools`) as dependencies, but those packages were **removed starting in Debian 11 and Ubuntu 20.04**. When `apt` couldn't find those packages, installation stopped even if you selected the libev version.
 
 This is now fixed: the script checks whether the package manager offers the `python` package and falls back to the `python3` packages when it is unavailable. Re-download the script if you are running an older copy. See [#27](https://github.com/zhaoweih/Shadowsocks-Tutorial/issues/27).
 
@@ -369,18 +369,18 @@ After running the command, use `ufw status` to check the firewall status. An `in
 
 To learn more about Shadowsocks and how VPNs, VPSs, and proxies relate to one another, read the following article:
 
-- [A Brief Introduction to the Relationship and Differences between VPN, VPS, Proxy, and Shadowsocks](https://medium.com/@thomas_summon/%E6%B5%85%E8%B0%88vpn-vps-proxy%E4%BB%A5%E5%8F%8Ashadowsocks%E4%B9%8B%E9%97%B4%E7%9A%84%E8%81%94%E7%B3%BB%E5%92%8C%E5%8C%BA%E5%88%AB-b0198f92db1b) (in Chinese)
+- [VPNs, VPSs, Proxies, and Shadowsocks Compared](https://medium.com/@thomas_summon/%E6%B5%85%E8%B0%88vpn-vps-proxy%E4%BB%A5%E5%8F%8Ashadowsocks%E4%B9%8B%E9%97%B4%E7%9A%84%E8%81%94%E7%B3%BB%E5%92%8C%E5%8C%BA%E5%88%AB-b0198f92db1b) (in Chinese)
 
 # Suggestions
 
-If you have any questions about this guide, open an [issue](https://github.com/zhaoweih/Shadowsocks-Tutorial/issues). If you know a simpler or alternative approach, feel free to submit a pull request.
+If you have any questions about this guide, open an [issue](https://github.com/zhaoweih/Shadowsocks-Tutorial/issues). If you know of a simpler method or have another approach to share, feel free to submit a pull request.
 
 # About
 
-I am new to working life—a young office worker in pursuit of freedom. If you would like to get in touch, send me an email. 📧
+I'm an office worker just starting my career, and I value my freedom. If you would like to get in touch, send me an email. 📧
 
 📮 My email: [zhaoweihao.dev@gmail.com](mailto:zhaoweihao.dev@gmail.com)
 
 # Donations
 
-I have everything I need, so there is no need to donate. If you found this guide helpful, give the repository a star or fork it. ❤️ Thank you!
+I'm doing fine, so there's no need to donate. If you found this guide helpful, give the repository a star or fork it. ❤️ Thank you!
